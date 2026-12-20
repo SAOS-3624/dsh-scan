@@ -1,0 +1,24 @@
+# 构建产物
+build/
+*.apk
+*.apk.idsig
+
+# 依赖（fetch-deps.sh 拉，22 MB AAR + 23.5 MB 模型，不入库）
+.deps/
+libs/*.jar
+prebuilt/**/*.so
+assets/*.onnx
+
+# 临时目录（截图、adb pull 下来的 dump —— 里面有本机绝对路径）
+.tmp/
+
+# ⚠️ dsh-scan.keystore **故意不忽略**：覆盖安装（install -r）要求签名一致，
+#    仓库里没有它，别人重新生成的密钥装不上已经装了旧版的手机。
+
+# 系统和编辑器
+.DS_Store
+Thumbs.db
+
+# 构建中间目录 / 台架生成的临时 ppm
+out/
+sim-*.ppm

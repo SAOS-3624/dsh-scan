@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  扫描（DSH Scan，包名 com.dsh.scan）—— 手机端「双目深度 + TSDF 建图」的试验田。
+
+  这是 `dsh-play-now/docs/方案-手机端迁移-20261210.md` 的 P0：
+  相机取一帧 → ONNX Runtime 跑 ZipDepth → 屏幕上出深度图。
+
+  ⚠️ **故意是独立工程，不嵌进 `dsh-eye`**：鱼眼已经在手机上跑着（还带开机自启），
+     本工程要引入 ORT 的 .so，打破「零三方库」，混进去只会把那个 App 弄坏。
+
+  targetSdk 仍是 29 —— 和鱼眼一致（老式存储 + 不被 Android 12 拦后台启动）。
+  minSdk 26：ORT 的 Java 门面引用了 java.nio.file / java.util.stream（API 26 起才有）。
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.dsh.scan"
+    android:versionCode="71"
+    android:versionName="0.11.17">
+
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="29" />
+
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="true" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+
+    <!-- debuggable：P0 阶段要靠 `adb shell run-as com.dsh.scan` 进去掏 dump 的帧 -->
+    <application
+        android:label="扫描"
+        android:icon="@mipmap/ic_launcher"
+        android:debuggable="true"
+        android:extractNativeLibs="true"
+        android:allowBackup="false"
+        android:hardwareAccelerated="true">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="扫描"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|screenSize|keyboardHidden|screenLayout">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

@@ -1,0 +1,9 @@
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+xnnpack n=320 threads=6 min=91 p50=105 p95=127 avg=106.1
+xnnpack n=384 threads=6 min=134 p50=153 p95=214 avg=156.4
+xnnpack n=320 threads=2 min=103 p50=105 p95=108 avg=105.4
+xnnpack n=320 threads=1 min=178 p50=180 p95=184 avg=180.0
+xnnpack n=320 threads=4 min=69 p50=72 p95=84 avg=73.8
+xnnpack n=384 threads=4 min=104 p50=112 p95=121 avg=111.1
+nnapi n=320 threads=4 min=69 p50=76 p95=83 avg=75.4
